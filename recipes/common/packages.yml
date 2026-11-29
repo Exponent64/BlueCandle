@@ -24,13 +24,20 @@ modules:
         - moby-engine
         - moby-engine-rootless-extras
 
-        - qt6-qtwebengine
         - sway
         - swaybg
         - swayidle
         - swaylock
         - waybar
+        - wlroots
         - xdg-desktop-portal-wlr
+
+        - xorg-x11-xauth
+        - xorg-x11-xinit
+
+        - polkit-qt6-1
+        - qt6-qtwebengine
+        - webkit2gtk4.1
 
         - dunst
         - foot
@@ -39,7 +46,6 @@ modules:
         - nano-default-editor
         - orca
         - pavucontrol
-        - polkit-qt6-1
         - rofi
         - rofi-themes
         - tuned-switcher
