@@ -51,7 +51,7 @@ jobs:
 
     steps:
       - name: Enable egress auditing
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@v2.23.0
         with:
           egress-policy: block
           # Do not edit directly. Instead:
@@ -200,7 +200,7 @@ jobs:
             ##### END ALLOWED ENDPOINT LIST #####
 
       - name: Checkout repo
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -292,7 +292,7 @@ jobs:
           echo "digestfile=$(mktemp)" >>"${GITHUB_OUTPUT}"
 
       - name: Build BlueCandle
-        uses: blue-build/github-action@fb86c457fd3d0e13d5e9c1875c6305cf28b09234 # v1.14.0
+        uses: blue-build/github-action@v1.14.0
         with:
           # renovate: datasource=github-releases depName=blue-build/cli
           cli_version: v0.9.42
