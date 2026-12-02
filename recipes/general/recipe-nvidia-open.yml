@@ -19,4 +19,4 @@ platforms:
 modules:
   - from-file: common/common-modules.yml
   - from-file: common/nvidia.yml
-  - from-gile: common/final-modules.yml
+  - from-file: common/final-modules.yml
