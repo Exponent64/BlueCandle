@@ -39,7 +39,7 @@ runs:
       uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       if: ${{ inputs.needs_cosign == 'true' }}
       with:
-        cosign-release: "v2.6.0"
+        cosign-release: "v2.6.6"
 
     - name: Install oras
       if: ${{ inputs.needs_slsa_oras == 'true' }}
