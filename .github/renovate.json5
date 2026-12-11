@@ -35,9 +35,9 @@
         },
         {
             customType: "regex",
-            managerFilePatterns: [".pre-commit-config.yaml"],
+            managerFilePatterns: ["prek.toml"],
             matchStrings: [
-                "repo: https://github\\.com/(?<depName>\\S+)\\s+rev: (?<currentDigest>[a-f0-9]{40}) # (?<currentValue>\\S+)",
+                "repo = \"https://github\\.com/(?<depName>\\S+)\"\\s+rev = \"(?<currentDigest>[a-f0-9]+)\" # (?<currentValue>\\S+)",
             ],
             datasourceTemplate: "github-tags",
         },
