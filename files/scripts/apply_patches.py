@@ -8,25 +8,26 @@ import sys
 from pathlib import Path
 from shutil import rmtree
 from subprocess import CalledProcessError, run
+from typing import Final
+
+PATCHES_DIR: Final[Path] = Path("/root/patches")
+PATCH_ARGS: Final[list[str]] = [
+    "--directory=/",
+    "--forward",
+    "--strip=1",
+    "--no-backup-if-mismatch",
+    "--verbose",
+]
 
 
 def main() -> int:
-    patches_dir: Path = Path("/root/patches")
-    patch_args: list[str] = [
-        "--directory=/",
-        "--forward",
-        "--strip=1",
-        "--no-backup-if-mismatch",
-        "--verbose",
-    ]
-
     try:
-        for patch in sorted(patches_dir.glob("*.patch")):
-            run(["/usr/bin/patch", *patch_args, f"--input={patch}"], check=True)
-        rmtree(patches_dir)
+        for patch in sorted(PATCHES_DIR.glob("*.patch")):
+            run(["/usr/bin/patch", *PATCH_ARGS, f"--input={patch}"], check=True)
+        rmtree(PATCHES_DIR)
 
-    except (CalledProcessError, FileNotFoundError) as e:
-        print(e)
+    except (CalledProcessError, OSError) as error:
+        print(error, file=sys.stderr)
         return 1
 
     return 0
