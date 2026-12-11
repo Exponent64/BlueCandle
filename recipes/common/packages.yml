@@ -65,7 +65,7 @@ modules:
         - 7zip-standalone-all
         - Thunar
         - dangerzone
-        - gs
+        - ghostscript
         - tumbler
         - xarchiver
 
