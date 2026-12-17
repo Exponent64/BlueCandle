@@ -38,6 +38,8 @@ modules:
         - polkit-qt6-1
         - qt6-qtwebengine
         - webkit2gtk4.1
+        - xfce4-panel
+        - liblxqt
 
         - dunst
         - foot
