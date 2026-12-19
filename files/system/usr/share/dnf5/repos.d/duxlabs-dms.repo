@@ -23,5 +23,5 @@ gpgkey=file:///usr/share/pki/rpm-gpg/duxlabs-dux-repo-pubkey.gpg
 repo_gpgcheck=0
 enabled=1
 enabled_metadata=1
-includepkgs=cpptrace,matugen,dux-qt-base
+includepkgs=cpptrace,matugen,dux-qt-runtime
 auto_import_local_keys=1
