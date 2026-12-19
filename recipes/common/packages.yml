@@ -81,7 +81,6 @@ modules:
         - dms
         - matugen
         - qt6ct
-        - quickshell
 
         - alacritty
         - yazi
