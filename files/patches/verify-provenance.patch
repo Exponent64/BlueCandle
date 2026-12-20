@@ -2,15 +2,15 @@
 +++ b/usr/libexec/secureblue/verify-provenance
 @@ -1,6 +1,7 @@
  #!/usr/bin/bash
- 
+
  # SPDX-FileCopyrightText: Copyright 2025-2026 The Secureblue Authors
 +# SPDX-FileCopyrightText: Copyright 2026 Exponent64
  #
  # SPDX-License-Identifier: Apache-2.0
- 
+
 @@ -22,8 +23,8 @@ if [[ -z "${image_ref}" ]]; then
  fi
- 
+
  case "${image_ref}" in
 -ghcr.io/secureblue/*)
 -    expected_source='https://github.com/secureblue/secureblue'

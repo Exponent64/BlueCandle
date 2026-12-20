@@ -2,12 +2,12 @@
 +++ b/usr/libexec/secureblue/audit_secureblue.py
 @@ -1,6 +1,7 @@
  #!/usr/bin/python3 -Es
- 
+
  # SPDX-FileCopyrightText: Copyright 2025-2026 The Secureblue Authors
 +# SPDX-FileCopyrightText: Copyright 2026 Exponent64
  #
  # SPDX-License-Identifier: Apache-2.0
- 
+
 @@ -19,6 +20,7 @@ import platform
  import signal
  import subprocess
@@ -16,17 +16,17 @@
  import traceback
  from pathlib import Path
  from typing import Final, assert_never
-@@ -904,6 +906,9 @@ def audit_xwayland(state):
-         case Image.SERICEA:
-             de = _("Sway")
-             override_path = Path("/etc/sway/config.d/99-noxwayland.conf")
+@@ -886,6 +888,9 @@ def audit_xwayland(state):
+         case Image.COSMIC:
+             de = _("COSMIC")
+             override_path = Path("/etc/environment.d/99-noxwayland.conf")
 +        case Image.BLUECANDLE:
 +            de = _("niri")
 +            override_path = Path("/etc/niri/config.d/noxwayland.kdl")
          case _:
              return
      if override_path.is_file():
-@@ -964,6 +969,18 @@ def audit_thumbnailing(state):
+@@ -946,6 +951,18 @@ def audit_thumbnailing(state):
                  _("Ensuring thumbnailing is disabled for {0}").format(de), status, notes=note
              )
              return
@@ -44,4 +44,3 @@
 +                        )
          case _:
              return
- 

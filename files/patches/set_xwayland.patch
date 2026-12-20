@@ -2,23 +2,24 @@
 +++ b/usr/libexec/secureblue/set_xwayland.py
 @@ -1,6 +1,7 @@
  #!/usr/bin/python3 -Es
- 
+
  # SPDX-FileCopyrightText: Copyright 2025-2026 The Secureblue Authors
 +# SPDX-FileCopyrightText: Copyright 2026 Exponent64
  #
  # SPDX-License-Identifier: Apache-2.0
- 
-@@ -26,12 +27,14 @@ XWAYLAND_OVERRIDE_FILES: Final[dict[Image, str]] = {
-     Image.SILVERBLUE: "/etc/systemd/user/org.gnome.Shell@user.service.d/override.conf",
+
+@@ -27,6 +28,7 @@ XWAYLAND_OVERRIDE_FILES: Final[dict[Image, str]] = {
      Image.KINOITE: "/etc/systemd/user/plasma-kwin_wayland.service.d/override.conf",
      Image.SERICEA: "/etc/sway/config.d/99-noxwayland.conf",
+     Image.COSMIC: "/etc/environment.d/99-noxwayland.conf",
 +    Image.BLUECANDLE: "/etc/niri/config.d/noxwayland.kdl",
  }
 
  DE_NAMES: Final[dict[Image, str]] = {
-     Image.SILVERBLUE: "GNOME",
+@@ -34,6 +36,7 @@ DE_NAMES: Final[dict[Image, str]] = {
      Image.KINOITE: "KDE Plasma",
      Image.SERICEA: "Sway",
+     Image.COSMIC: "COSMIC",
 +    Image.BLUECANDLE: "niri",
  }
 
