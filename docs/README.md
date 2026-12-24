@@ -1,5 +1,10 @@
 # BlueCandle &nbsp; [![build](https://github.com/Exponent64/BlueCandle/actions/workflows/build-all.yml/badge.svg)](https://github.com/Exponent64/BlueCandle/actions/workflows/build-all.yml)
 
+To start niri run:
+```sh
+kmscon-launch-gui niri-session
+```
+
 ## Installation
 
 > [!WARNING]
