@@ -9,5 +9,5 @@ gpgkey=file:///usr/share/pki/rpm-gpg/exponent64-pkgs-pubkey.gpg
 repo_gpgcheck=0
 enabled=1
 enabled_metadata=1
-includepkgs=yazi
+includepkgs=elio
 auto_import_local_keys=1

@@ -1,0 +1,5 @@
+[layout.panes]
+preview = 0
+
+[portal]
+terminal = "alacritty"

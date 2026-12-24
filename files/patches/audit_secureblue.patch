@@ -16,7 +16,7 @@
  import traceback
  from pathlib import Path
  from typing import Final, assert_never
-@@ -886,6 +888,9 @@ def audit_xwayland(state):
+@@ -974,6 +976,9 @@ def audit_xwayland(state):
          case Image.COSMIC:
              de = _("COSMIC")
              override_path = Path("/etc/environment.d/99-noxwayland.conf")
@@ -26,21 +26,18 @@
          case _:
              return
      if override_path.is_file():
-@@ -946,6 +951,18 @@ def audit_thumbnailing(state):
+@@ -1034,6 +1039,15 @@ def audit_thumbnailing(state):
                  _("Ensuring thumbnailing is disabled for {0}").format(de), status, notes=note
              )
              return
 +        case Image.BLUECANDLE:
 +            de = _("niri")
-+            yazi_path = get_config_dir() / "yazi/yazi.toml"
++            elio_path = get_config_dir() / "elio/config.toml"
 +
-+            if yazi_path.exists():
-+                with open(yazi_path, "rb") as yazi_file:
-+                    yazi_config = tomllib.load(yazi_file).get("plugin", {})
++            if elio_path.exists():
++                with open(elio_path, "rb") as elio_file:
++                    elio_config = tomllib.load(elio_file)["layout"]["panes"]["preview"]
 +
-+                thumbnailing_disabled = (
-+                        not yazi_config.get("preloaders", [])
-+                        and not yazi_config.get("previewers", [])
-+                        )
++                thumbnailing_disabled = elio_config == 0
          case _:
              return

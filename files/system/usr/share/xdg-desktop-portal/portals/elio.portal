@@ -1,0 +1,3 @@
+[portal]
+DBusName=io.github.elio_fm.elio.Portal
+Interfaces=org.freedesktop.impl.portal.FileChooser;
