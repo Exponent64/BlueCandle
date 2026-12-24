@@ -1,4 +1,6 @@
 [layout.panes]
+places = 10
+files = 45
 preview = 0
 
 [portal]
