@@ -13,10 +13,10 @@ workflows:
         - 'step-security/harden-runner@v2.24.0'
     '.github/workflows/push-provenance.yml':
         - 'actions/download-artifact@v8.0.2'
-        - 'oras-project/setup-oras@v2.0.4'
+        - 'oras-project/setup-oras@v2.0.5'
         - 'redhat-actions/podman-login@v2.0'
     '.github/workflows/verify-provenance.yml':
-        - 'oras-project/setup-oras@v2.0.4'
+        - 'oras-project/setup-oras@v2.0.5'
         - 'slsa-framework/actions@v0.2.3'
     '.github/workflows/zizmor.yml':
         - 'actions/checkout@v7.0.1'
@@ -86,9 +86,9 @@ dependencies:
         commit: 'sha1-ac735097e22fe643015b0d19645f7c9a69942128'
         owner_id: 81890686
         repo_id: 590286646
-    'oras-project/setup-oras@v2.0.4':
-        ref: 'v2.0.4'
-        commit: 'sha1-ac735097e22fe643015b0d19645f7c9a69942128'
+    'oras-project/setup-oras@v2.0.5':
+        ref: 'v2.0.5'
+        commit: 'sha1-7aaaa39a92a58d993bf61fb110ec1fe52ce4b965'
         owner_id: 81890686
         repo_id: 590286646
     'redhat-actions/podman-login@v2.0':
