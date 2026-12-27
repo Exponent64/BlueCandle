@@ -23,8 +23,6 @@ workflows:
     '.github/workflows/push-provenance.yml':
         - 'actions/download-artifact@v8.0.2'
         - 'oras-project/setup-oras@v2.0.5'
-        - 'redhat-actions/podman-login@v2.0'
-        - 'oras-project/setup-oras@v2.0.4'
         - 'redhat-actions/podman-login@v2.0.1'
     '.github/workflows/verify-provenance.yml':
         - 'oras-project/setup-oras@v2.0.5'
