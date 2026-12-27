@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: Copyright 2025-2026 The Secureblue Authors
+# SPDX-FileCopyrightText: Copyright 2026 Exponent64
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: pr-build-nvidia
+
+permissions: {}
+
+on:
+  pull_request:
+    branches:
+      - live
+    paths:
+      - "**nvidia**"
+      - "!**.md"
+      - "!.github/**"
+      - ".github/workflows/pr-build.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  bluebuild:
+    name: PR build
+    permissions:
+      contents: read # Needed to pull the repo for the build
+      packages: read # Needed to read base image manifests
+    strategy:
+      fail-fast: false
+      matrix:
+        recipe:
+          - general/recipe-nvidia-open.yml
+          - general/recipe-nvidia.yml
+
+    uses: $/.github/workflows/pr-build.yml
+    with:
+      recipe: ${{ matrix.recipe }}
+      platform: linux/amd64

@@ -23,6 +23,7 @@ from typing import Final
 POLICY_FILE: Final[Path] = Path(".github/workflows/runner-allowed-endpoints.txt")
 WORKFLOW_FILES: Final[list[Path]] = [
     Path(".github/workflows/build-one-recipe.yml"),
+    Path(".github/workflows/pr-build.yml"),
 ]
 START_LINE: Final[str] = "##### BEGIN ALLOWED ENDPOINT LIST #####"
 END_LINE: Final[str] = "##### END ALLOWED ENDPOINT LIST #####"
@@ -30,7 +31,9 @@ END_LINE: Final[str] = "##### END ALLOWED ENDPOINT LIST #####"
 
 def command_stdout(*args: str) -> str:
     """Run a command in the shell and return the contents of stdout."""
-    return subprocess.run(args, check=True, capture_output=True, text=True).stdout.rstrip("\n")
+    return subprocess.run(
+        args, check=True, capture_output=True, text=True
+    ).stdout.rstrip("\n")
 
 
 script_path = os.path.abspath(os.path.dirname(sys.argv[0]))
@@ -59,6 +62,8 @@ for workflow_file in WORKFLOW_FILES:
         indentation + line if line else "" for line in endpoint_list.splitlines()
     )
     new_workflow_text = (
-        old_workflow_text[:start_index] + indented_endpoint_list + old_workflow_text[end_index:]
+        old_workflow_text[:start_index]
+        + indented_endpoint_list
+        + old_workflow_text[end_index:]
     )
     workflow_file.write_text(new_workflow_text)

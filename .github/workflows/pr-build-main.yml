@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: Copyright 2025-2026 The Secureblue Authors
+# SPDX-FileCopyrightText: Copyright 2026 Exponent64
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: pr-build-main
+
+permissions: {}
+
+on:
+  pull_request:
+    branches:
+      - live
+    paths:
+      - "cosign.pub"
+      - "files/scripts/**"
+      - "file/system/**"
+      - "modules/**"
+      - "recipes/**"
+      - "!**nvidia**"
+      - "!**.md"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  bluebuild:
+    name: PR build (main)
+    permissions:
+      contents: read # Needed to pull the repo for the build
+      packages: read # Needed to read base image manifests
+    strategy:
+      fail-fast: false
+
+    uses: $/.github/workflows/pr-build.yml
+    with:
+      recipe: general/recipe-main.yml
+      platform: linux/amd64

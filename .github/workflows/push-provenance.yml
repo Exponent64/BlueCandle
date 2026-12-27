@@ -50,7 +50,7 @@ jobs:
           echo "REGISTRY_USERNAME=${registry_username}" >>"${GITHUB_OUTPUT}"
 
       - name: Log in to registry
-        uses: redhat-actions/podman-login@v2.0
+        uses: redhat-actions/podman-login@v2.0.1
         with:
           registry: ${{ steps.registry-info.outputs.REGISTRY }}
           username: ${{ steps.registry-info.outputs.REGISTRY_USERNAME }}

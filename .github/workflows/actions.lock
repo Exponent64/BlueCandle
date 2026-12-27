@@ -11,10 +11,21 @@ workflows:
         - 'sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab'
         - 'slsa-framework/actions@319b4deaa17afa912337a6f797b78fbe611eaf0a'
         - 'step-security/harden-runner@v2.24.0'
+    '.github/workflows/pr-build-main.yml': []
+    '.github/workflows/pr-build-nvidia.yml': []
+    '.github/workflows/pr-build.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'blue-build/github-action@v1.14.2'
+        - 'oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128'
+        - 'sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab'
+        - 'slsa-framework/actions@319b4deaa17afa912337a6f797b78fbe611eaf0a'
+        - 'step-security/harden-runner@v2.24.0'
     '.github/workflows/push-provenance.yml':
         - 'actions/download-artifact@v8.0.2'
         - 'oras-project/setup-oras@v2.0.5'
         - 'redhat-actions/podman-login@v2.0'
+        - 'oras-project/setup-oras@v2.0.4'
+        - 'redhat-actions/podman-login@v2.0.1'
     '.github/workflows/verify-provenance.yml':
         - 'oras-project/setup-oras@v2.0.5'
         - 'slsa-framework/actions@v0.2.3'
@@ -91,9 +102,9 @@ dependencies:
         commit: 'sha1-7aaaa39a92a58d993bf61fb110ec1fe52ce4b965'
         owner_id: 81890686
         repo_id: 590286646
-    'redhat-actions/podman-login@v2.0':
-        ref: 'v2.0'
-        commit: 'sha1-50c2d9a331bb67c8fdab99b86455fad05e2e3252'
+    'redhat-actions/podman-login@v2.0.1':
+        ref: 'v2.0.1'
+        commit: 'sha1-7719287bc958425c28c9137c5c95a2c13dae854b'
         owner_id: 73898017
         repo_id: 353292594
     'sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab':
