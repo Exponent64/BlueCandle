@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   bluebuild:
-    name: PR build
+    name: PR build (nvidia)
     permissions:
       contents: read # Needed to pull the repo for the build
       packages: read # Needed to read base image manifests

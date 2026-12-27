@@ -198,7 +198,7 @@ jobs:
         id: runner_setup
         uses: $/.github/workflows/shared-runner-setup
 
-      - name: Build secureblue
+      - name: Build BlueCandle
         uses: blue-build/github-action@v1.14.2
         env:
           KERNEL_PRIVKEY: ${{ steps.test_keys.outputs.kernel_privkey }}
