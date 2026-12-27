@@ -1,0 +1,6 @@
+[Service]
+Type=simple
+ExecStart=/usr/bin/nvidia-modprobe -m -l -s
+
+[Install]
+WantedBy=multi-user.target
