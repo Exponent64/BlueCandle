@@ -1,6 +1,18 @@
+# SPDX-FileCopyrightText: Copyright 2026 Exponent64
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# This service is a workaround for `nvidia-modprobe` requiring being a setuid executable.
+# https://github.com/negativo17/nvidia-modprobe/issues/3#issuecomment-4325634863
+# https://wiki.archlinux.org/title/Security#SUID-free
+
+[Unit]
+Description=SUID-less nvidia-modprobe
+Documentation=man:nvidia-modprobe(1)
+
 [Service]
 Type=simple
-ExecStart=/usr/bin/nvidia-modprobe -m -l -s
+ExecStart=/usr/bin/nvidia-modprobe --modeset --nvlink --nvswitch
 
 [Install]
 WantedBy=multi-user.target
