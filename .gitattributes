@@ -1,0 +1,8 @@
+*.yml linguist-detectable=true
+*.yml linguist-language=YAML
+
+*.yaml linguist-detectable=true
+*.yaml linguist-language=YAML
+
+*.patch linguist-detectable=true
+*.patch linguist-language=diff
