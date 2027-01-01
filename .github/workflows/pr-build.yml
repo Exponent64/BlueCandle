@@ -31,7 +31,7 @@ jobs:
 
     steps:
       - name: Enable egress auditing
-        uses: step-security/harden-runner@v2.24.0
+        uses: step-security/harden-runner@v2.24.1
         with:
           egress-policy: block
           # Do not edit directly. Instead:
@@ -199,7 +199,7 @@ jobs:
         uses: $/.github/workflows/shared-runner-setup
 
       - name: Build BlueCandle
-        uses: blue-build/github-action@v1.14.2
+        uses: blue-build/github-action@v1.15.0
         env:
           KERNEL_PRIVKEY: ${{ steps.test_keys.outputs.kernel_privkey }}
         with:
